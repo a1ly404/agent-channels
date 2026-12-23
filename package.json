@@ -5,15 +5,17 @@
   "type": "module",
   "description": "Discord bridge + MCP tools for Cursor agents — local (nohup) or VPS",
   "scripts": {
-    "bridge": "tsx bridge/daemon.ts",
-    "observe": "tsx bridge/observe.ts",
-    "mcp": "CDC_MCP_ONLY=1 tsx mcp/server.ts",
+    "bridge": "bun bridge/daemon.ts",
+    "observe": "bun bridge/observe.ts",
+    "mcp": "CDC_MCP_ONLY=1 bun mcp/server.ts",
     "sync-mcp": "bash scripts/sync-discord-mcp.sh",
-    "smoke-observe": "tsx scripts/smoke-observe.ts",
-    "typecheck": "tsc --noEmit"
+    "smoke-observe": "bun scripts/smoke-observe.ts",
+    "typecheck": "bun check",
+    "typecheck:tsc": "tsc --noEmit"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "bun": ">=1.5.0"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
